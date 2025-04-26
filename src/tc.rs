@@ -98,6 +98,7 @@ impl<'p> ExportFile<'p> {
     /// Check all declarations in this export file using a single thread.
     pub(crate) fn check_all_declars_serial(&self) {
         for declar in self.declars.values() {
+            println!("Checking: {:?}", declar.name());
             self.check_declar(declar);
         }
     }
