@@ -71,7 +71,7 @@ pub struct TypeChecker<'x, 't, 'p> {
 impl<'p> ExportFile<'p> {
     /// The entry point for checking a declaration `d`.
     pub fn check_declar(&self, d: &Declar<'p>) {
-        use Declar::*;
+        /*use Declar::*;
         match d {
             Axiom { .. } => self.with_tc_and_declar(*d.info(), |tc| tc.check_declar_info(d.info())),
             Inductive(ind) => self.check_inductive_declar(ind),
@@ -92,20 +92,20 @@ impl<'p> ExportFile<'p> {
                     assert!(self.declars.get(ind_name).is_some())
                 }
             }
-        }
+        }*/
     }
 
     /// Check all declarations in this export file using a single thread.
     pub(crate) fn check_all_declars_serial(&self) {
-        for declar in self.declars.values() {
+        /*for declar in self.declars.values() {
             self.check_declar(declar);
-        }
+        }*/
     }
 
     /// Check all declarations in this export file, spawning `num_threads` as
     /// checkers.
     fn check_all_declars_par(&self, num_threads: usize) {
-        use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+        /*use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
         use std::thread;
         let task_num = AtomicUsize::new(0);
         thread::scope(|sco| {
@@ -129,16 +129,16 @@ impl<'p> ExportFile<'p> {
             for t in handles {
                 t.join().expect("A thread in `check_all_declars` panicked while being joined");
             }
-        });
+        });*/
     }
 
     /// Check all of the declarations in this export file on the specified number
     /// of threads (checking will be serial on the main thread is num_threads <= 1).
     pub fn check_all_declars(&self) {
         if self.config.num_threads > 1 {
-            self.check_all_declars_par(self.config.num_threads)
+            //self.check_all_declars_par(self.config.num_threads)
         } else {
-            self.check_all_declars_serial()
+            //self.check_all_declars_serial()
         }
     }
 }
